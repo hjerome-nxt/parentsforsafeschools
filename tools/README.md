@@ -34,15 +34,8 @@ To refresh the snapshot (no key needed; the API is a public read):
     node tools/prerender.js .
 
 and commit `data/schools/` with the two pages. If the API cannot be read, the
-script stops and leaves the old snapshot in place. If the directory has not
-changed, it leaves the files alone too, so the date the pages show is the day
-the snapshot last changed.
-
-`.github/workflows/refresh-schools.yml` does this every Monday at 03:17 UTC
-and commits to `main` when the directory changed (`data/schools/` and the
-prerendered `schools.html`, via `node tools/prerender.js . schools.html`). It
-can also be run by hand from the Actions tab. A failed run means the API could
-not be read; the site keeps the last snapshot.
+script stops and leaves the old snapshot in place. The pages say the date the
+snapshot was taken.
 
 A school's SWISS status is shown exactly as the directory reports it: SWISS
 Certified, SWISS Affiliated, or Listed for information (not assessed by My Safe
