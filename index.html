@@ -1,809 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Parents for Safe Schools | Beyond Good Intentions</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --navy: #0D1B2A;
-            --navy-light: #1B3A5F;
-            --cream: #FBF8F3;
-            --cream-dark: #F5F0E8;
-            --amber: #C5872E;
-            --amber-light: #E9A84A;
-            --amber-dark: #9E6B23;
-            --red-muted: #8B3A3A;
-            --text: #2D3142;
-            --text-light: #5C6378;
-            --white: #FFFFFF;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); line-height: 1.7; overflow-x: hidden; }
-        h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.2; }
-        
-        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 20px 60px; display: flex; justify-content: space-between; align-items: center; transition: all 0.4s ease; }
-        nav.scrolled { background: rgba(13, 27, 42, 0.98); padding: 16px 60px; box-shadow: 0 4px 30px rgba(0,0,0,0.15); }
-        .nav-logo { display: flex; align-items: center; text-decoration: none; }
-        .nav-logo-text { display: flex; flex-direction: column; line-height: 0.9; }
-        .logo-line1 { font-family: 'Pinyon Script', cursive; font-size: 24px; color: rgba(255,255,255,0.7); }
-        .logo-line2 { font-family: 'Pinyon Script', cursive; font-size: 36px; color: var(--white); }
-        .nav-logo:hover .logo-line1, .nav-logo:hover .logo-line2 { color: var(--amber-light); }
-        .nav-links { display: flex; align-items: center; gap: 40px; }
-        .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.3s; }
-        .nav-links a:hover { color: var(--amber-light); }
-        .nav-cta { background: var(--amber); color: var(--white) !important; padding: 12px 24px; border-radius: 8px; font-weight: 600 !important; }
-        .nav-cta:hover { background: var(--amber-light); transform: translateY(-2px); }
-
-        .hero { min-height: 100vh; background: var(--navy); position: relative; display: flex; align-items: center; overflow: hidden; }
-        .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 20%, rgba(197, 135, 46, 0.08), transparent 50%), radial-gradient(ellipse at 70% 80%, rgba(27, 58, 95, 0.2), transparent 50%); }
-        .hero-pattern { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 60px 60px; }
-        .hero-content { max-width: 1400px; margin: 0 auto; padding: 140px 60px 80px; position: relative; z-index: 2; }
-        .hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; background: rgba(197, 135, 46, 0.15); border: 1px solid rgba(197, 135, 46, 0.3); padding: 10px 20px; border-radius: 50px; margin-bottom: 32px; animation: fadeInUp 0.8s ease-out 0.2s both; }
-        .hero-eyebrow-dot { width: 8px; height: 8px; background: var(--amber); border-radius: 50%; animation: pulse 2s infinite; }
-        .hero-eyebrow span { color: var(--amber-light); font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
-        .hero h1 { font-size: clamp(48px, 7vw, 88px); color: var(--white); max-width: 900px; margin-bottom: 28px; letter-spacing: -2px; animation: fadeInUp 0.8s ease-out 0.4s both; }
-        .hero h1 em { font-style: italic; color: var(--amber-light); }
-        .hero-subtitle { font-size: clamp(18px, 2vw, 22px); color: rgba(255,255,255,0.7); max-width: 620px; margin-bottom: 48px; line-height: 1.8; animation: fadeInUp 0.8s ease-out 0.6s both; }
-        .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; max-width: 700px; animation: fadeInUp 0.8s ease-out 0.8s both; }
-        .hero-stat { border-left: 2px solid var(--amber); padding-left: 24px; }
-        .hero-stat-number { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 700; color: var(--white); line-height: 1; margin-bottom: 8px; }
-        .hero-stat-label { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.4; }
-        .hero-scroll { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; color: rgba(255,255,255,0.4); }
-        .hero-scroll span { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
-        .hero-scroll-line { width: 1px; height: 60px; background: linear-gradient(180deg, var(--amber), transparent); animation: scrollPulse 2s infinite; }
-
-        section { padding: 120px 60px; }
-        .container { max-width: 1200px; margin: 0 auto; }
-        .section-label { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-        .section-label-line { width: 40px; height: 2px; background: var(--amber); }
-        .section-label span { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--amber-dark); }
-        .section-title { font-size: clamp(36px, 5vw, 56px); color: var(--navy); margin-bottom: 24px; letter-spacing: -1px; }
-        .section-subtitle { font-size: 18px; color: var(--text-light); max-width: 600px; line-height: 1.8; }
-
-        .crisis { background: var(--cream-dark); }
-        .crisis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 60px; }
-        .crisis-quote { background: var(--white); padding: 48px; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.06); position: relative; }
-        .crisis-quote::before { content: '"'; position: absolute; top: 20px; left: 30px; font-family: 'Cormorant Garamond', serif; font-size: 120px; color: var(--amber); opacity: 0.2; line-height: 1; }
-        .crisis-quote blockquote { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; color: var(--navy); margin-bottom: 24px; position: relative; z-index: 1; }
-        .crisis-quote cite { font-style: normal; font-size: 14px; color: var(--text-light); }
-        .crisis-quote cite strong { color: var(--text); display: block; margin-bottom: 4px; }
-        .crisis-content h3 { font-size: 32px; color: var(--navy); margin-bottom: 20px; }
-        .crisis-content p { color: var(--text-light); margin-bottom: 16px; font-size: 17px; }
-        .crisis-highlight { background: linear-gradient(135deg, var(--red-muted), #6B2A2A); color: var(--white); padding: 32px; border-radius: 16px; margin-top: 32px; }
-        .crisis-highlight-stat { font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 700; line-height: 1; margin-bottom: 8px; }
-        .crisis-highlight p { color: rgba(255,255,255,0.85); font-size: 15px; margin: 0; }
-
-        .paradox { background: var(--navy); color: var(--white); }
-        .paradox .section-label span { color: var(--amber-light); }
-        .paradox .section-title { color: var(--white); }
-        .paradox .section-subtitle { color: rgba(255,255,255,0.7); }
-        .paradox-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 60px; }
-        .paradox-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 40px; transition: all 0.4s; }
-        .paradox-card:hover { background: rgba(255,255,255,0.08); transform: translateY(-8px); border-color: rgba(197, 135, 46, 0.3); }
-        .paradox-card-icon { width: 64px; height: 64px; background: linear-gradient(135deg, rgba(197, 135, 46, 0.2), rgba(197, 135, 46, 0.05)); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
-        .paradox-card-icon svg { width: 32px; height: 32px; stroke: var(--amber-light); }
-        .paradox-card-hours { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 700; color: var(--amber-light); margin-bottom: 8px; }
-        .paradox-card h3 { font-size: 22px; margin-bottom: 12px; }
-        .paradox-card p { color: rgba(255,255,255,0.6); font-size: 15px; }
-        .paradox-card-training { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
-        .paradox-card-training-badge { background: rgba(139, 58, 58, 0.3); color: #F5A5A5; padding: 6px 14px; border-radius: 50px; font-size: 12px; font-weight: 600; }
-        .paradox-bottom { background: rgba(197, 135, 46, 0.1); border: 1px solid rgba(197, 135, 46, 0.2); border-radius: 20px; padding: 48px; margin-top: 60px; text-align: center; }
-        .paradox-bottom h3 { font-size: 32px; margin-bottom: 16px; }
-        .paradox-bottom p { color: rgba(255,255,255,0.7); font-size: 18px; max-width: 700px; margin: 0 auto; }
-
-        .cta { background: var(--navy); color: var(--white); text-align: center; }
-        .cta-content { max-width: 800px; margin: 0 auto; }
-        .cta h2 { font-size: clamp(40px, 5vw, 56px); color: var(--white); margin-bottom: 20px; }
-        .cta h2 em { color: var(--amber-light); font-style: italic; }
-        .cta-content > p { font-size: 18px; color: rgba(255,255,255,0.7); margin-bottom: 40px; line-height: 1.8; }
-        .cta-actions { display: flex; justify-content: center; gap: 20px; margin-bottom: 48px; }
-        .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; border-radius: 12px; font-size: 16px; font-weight: 600; text-decoration: none; transition: all 0.3s; cursor: pointer; border: none; }
-        .btn svg { width: 20px; height: 20px; }
-        .btn-primary { background: var(--amber); color: var(--white); box-shadow: 0 8px 30px rgba(197, 135, 46, 0.4); }
-        .btn-primary:hover { background: var(--amber-light); transform: translateY(-3px); }
-        .btn-secondary { background: rgba(255,255,255,0.1); color: var(--white); border: 1px solid rgba(255,255,255,0.2); }
-        .btn-secondary:hover { background: rgba(255,255,255,0.15); border-color: var(--amber-light); }
-        .cta-trust { display: flex; justify-content: center; gap: 40px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); }
-        .cta-trust-item { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.6); font-size: 14px; }
-        .cta-trust-item svg { width: 20px; height: 20px; stroke: var(--amber-light); }
-
-        .checklist-section { background: var(--cream); }
-        .checklist-section .section-title em { color: var(--amber-dark); font-style: italic; }
-        .checklist-form-container { margin-top: 60px; }
-        .checklist-form { background: var(--white); border-radius: 24px; padding: 48px; box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
-        .form-header { margin-bottom: 40px; padding-bottom: 32px; border-bottom: 2px solid var(--cream-dark); }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
-        .form-row:last-child { margin-bottom: 0; }
-        .form-group { display: flex; flex-direction: column; gap: 8px; }
-        .form-group.required label::after { content: ''; }
-        .form-group label { font-size: 14px; font-weight: 600; color: var(--navy); }
-        .form-group input { padding: 14px 18px; border: 2px solid var(--cream-dark); border-radius: 10px; font-size: 15px; font-family: inherit; transition: all 0.3s; background: var(--cream); }
-        .form-group input:focus { outline: none; border-color: var(--amber); background: var(--white); box-shadow: 0 0 0 4px rgba(197, 135, 46, 0.1); }
-        .form-group input::placeholder { color: var(--text-light); }
-        .form-group input:required:invalid { border-color: var(--cream-dark); }
-        
-        .checklist-categories { display: flex; flex-direction: column; gap: 32px; }
-        .checklist-category { background: var(--cream); border-radius: 16px; padding: 28px; }
-        .category-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
-        .category-icon { width: 48px; height: 48px; background: linear-gradient(135deg, var(--amber), var(--amber-light)); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
-        .category-icon svg { width: 24px; height: 24px; stroke: var(--white); }
-        .category-header h3 { font-size: 20px; color: var(--navy); margin: 0; }
-        
-        .checklist-items { display: flex; flex-direction: column; gap: 12px; }
-        .checklist-item { display: flex; align-items: flex-start; gap: 14px; padding: 14px 16px; background: var(--white); border-radius: 10px; cursor: pointer; transition: all 0.3s; border: 2px solid transparent; }
-        .checklist-item:hover { border-color: var(--amber-light); transform: translateX(4px); }
-        .checklist-item input[type="checkbox"] { display: none; }
-        .checkmark { width: 24px; height: 24px; min-width: 24px; border: 2px solid var(--cream-dark); border-radius: 6px; display: flex; align-items: center; justify-content: center; transition: all 0.3s; background: var(--white); }
-        .checkmark::after { content: '✓'; font-size: 14px; font-weight: 700; color: var(--white); opacity: 0; transform: scale(0); transition: all 0.2s; }
-        .checklist-item input[type="checkbox"]:checked + .checkmark { background: var(--amber); border-color: var(--amber); }
-        .checklist-item input[type="checkbox"]:checked + .checkmark::after { opacity: 1; transform: scale(1); }
-        .item-text { font-size: 15px; color: var(--text); line-height: 1.5; padding-top: 2px; }
-        .checklist-item input[type="checkbox"]:checked ~ .item-text { color: var(--navy); font-weight: 500; }
-        
-        .form-note { display: flex; align-items: flex-start; gap: 14px; background: linear-gradient(135deg, rgba(197, 135, 46, 0.1), rgba(197, 135, 46, 0.05)); border: 1px solid rgba(197, 135, 46, 0.2); border-radius: 12px; padding: 20px; margin-top: 32px; }
-        .note-icon { width: 24px; height: 24px; min-width: 24px; }
-        .note-icon svg { width: 24px; height: 24px; stroke: var(--amber-dark); }
-        .form-note p { font-size: 14px; color: var(--text); margin: 0; line-height: 1.6; }
-        .form-note p strong { color: var(--amber-dark); }
-        
-        .form-actions { display: flex; gap: 16px; margin-top: 32px; flex-wrap: wrap; }
-        .btn-tertiary { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
-        .btn-tertiary:hover { background: var(--navy); color: var(--white); }
-
-        footer { background: var(--navy-light); padding: 40px 60px; }
-        .footer-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-        .footer-logo { display: flex; align-items: center; }
-        .footer-logo-text { display: flex; flex-direction: column; line-height: 0.9; }
-        .footer-line1 { font-family: 'Pinyon Script', cursive; font-size: 20px; color: rgba(255,255,255,0.6); }
-        .footer-line2 { font-family: 'Pinyon Script', cursive; font-size: 30px; color: var(--white); }
-        .footer-text { color: rgba(255,255,255,0.5); font-size: 14px; }
-        .footer-text a { color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s; }
-        .footer-text a:hover { color: var(--amber-light); }
-        .footer-links { display: flex; gap: 32px; }
-        .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; }
-        .footer-links a:hover { color: var(--amber-light); }
-        .footer-copyright { color: rgba(255,255,255,0.4); font-size: 12px; margin-top: 20px; }
-
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
-        @keyframes scrollPulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
-
-        @media (max-width: 1024px) {
-            section { padding: 80px 40px; }
-            nav { padding: 16px 30px; }
-            .hero-content { padding: 120px 40px 60px; }
-            .crisis-grid { grid-template-columns: 1fr; gap: 40px; }
-            .paradox-cards { grid-template-columns: 1fr; }
-            .checklist-form { padding: 32px; }
-            .form-row { grid-template-columns: 1fr; gap: 16px; }
-        }
-        @media (max-width: 768px) {
-            section { padding: 60px 24px; }
-            nav { padding: 16px 20px; }
-            .nav-links { display: none; }
-            .logo-line1 { font-size: 18px; }
-            .logo-line2 { font-size: 26px; }
-            .hero-content { padding: 100px 24px 60px; }
-            .hero-stats { grid-template-columns: 1fr; gap: 20px; }
-            .hero-stat-number { font-size: 36px; }
-            .crisis-quote { padding: 32px; }
-            .crisis-quote blockquote { font-size: 20px; }
-            .cta-actions { flex-direction: column; }
-            .btn { width: 100%; justify-content: center; }
-            .cta-trust { flex-direction: column; gap: 20px; }
-            .footer-content { flex-direction: column; gap: 24px; text-align: center; }
-            .footer-logo { justify-content: center; }
-            .footer-line1 { font-size: 16px; }
-            .footer-line2 { font-size: 24px; }
-            .checklist-form { padding: 24px; }
-            .checklist-category { padding: 20px; }
-            .category-header { flex-direction: column; align-items: flex-start; gap: 12px; }
-            .form-actions { flex-direction: column; }
-            .form-actions .btn { width: 100%; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home: Parents for Safe Schools</title>
+<meta name="description" content="Parents for Safe Schools helps parents learn what to ask, find other parents, and ask their school together.">
+<meta name="theme-color" content="#1A2A4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap">
+<style>
+body{margin:0}
+a{color:#1D4FB8}a:hover{color:#143A8A}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1D4FB8;outline-offset:2px}
+.on-wide{display:none!important}
+@media (min-width:900px){.on-wide{display:flex!important}.on-phone{display:none!important}}
+</style>
 </head>
 <body>
-    <nav id="navbar">
-        <a href="#" class="nav-logo">
-            <div class="nav-logo-text">
-                <span class="logo-line1">Parents for</span>
-                <span class="logo-line2">Safe Schools</span>
-            </div>
-        </a>
-        <div class="nav-links">
-            <a href="#crisis">The Crisis</a>
-            <a href="#paradox">The Paradox</a>
-            <a href="#checklist">Checklist</a>
-            <a href="#action" class="nav-cta">Take Action</a>
-        </div>
-    </nav>
+<div id="app" data-prerendered>
+<div style="font-family: Overpass, 'Trebuchet MS', Arial, sans-serif; color: #1A2A4F; background: #FFFFFF; font-size: 17px; line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column">
+<a href="help.html" style="background: #1A2A4F; color: #FFFFFF; text-decoration: none; min-height: 44px; padding: 0 20px; display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 16px">Child in danger? <strong style="color: #FFCB52; text-decoration: underline">Get help now</strong></a>
+<header style="background: #FFFFFF; border-bottom: 1px solid #B9C0CF">
+<div style="width: 100%; max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 10px 20px; display: flex; gap: 16px; align-items: center; justify-content: space-between">
+<a href="index.html" style="display: flex; gap: 10px; align-items: center; color: #1A2A4F; text-decoration: none; font-weight: 900; font-size: 18px; line-height: 1.05"><svg width="44" height="44" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 3 48 21V49H4V21Z" fill="#1A2A4F" stroke="#1A2A4F" stroke-width="4" stroke-linejoin="round"></path><circle cx="20" cy="20" r="4.5" fill="#FFCB52"></circle><path d="M20 27v9M20 36l-4 9M20 36l4 9M20 29l10 6" stroke="#FFCB52" stroke-width="4" stroke-linecap="round" fill="none"></path><circle cx="34" cy="28" r="3.5" fill="#FFCB52"></circle><path d="M34 34v5M34 39l-2.500 6M34 39l2.500 6" stroke="#FFCB52" stroke-width="3.5" stroke-linecap="round" fill="none"></path></svg><span>Parents for<br>Safe Schools<span style="display: block; margin-top: 3px; font-size: 14px; font-weight: 600">International</span></span></a>
+<nav class="on-wide" aria-label="Main" style="display: flex; gap: 24px; align-items: center; font-weight: 700"><a href="topics.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">Safety topics</a><a href="check.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">School check</a><a href="guides.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">Guides</a><a href="events.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">Events</a><a href="stories.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">Stories</a><a href="about.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">About us</a><a href="join.html" style="background: #1A2A4F; color: #FFFFFF; text-decoration: none; font: inherit; font-weight: 800; font-size: 18px; min-height: 56px; box-sizing: border-box; padding: 0 28px; border: 0; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; min-height: 48px">Join</a></nav>
+<button class="on-phone" type="button" aria-expanded="false" style="font: inherit; font-weight: 700; min-height: 44px; min-width: 84px; padding: 0 16px; border: 2px solid #1A2A4F; border-radius: 6px; background: #FFFFFF; color: #1A2A4F; cursor: pointer">Menu</button>
+</div>
+</header>
 
-    <section class="hero">
-        <div class="hero-pattern"></div>
-        <div class="hero-content">
-            <div class="hero-eyebrow">
-                <div class="hero-eyebrow-dot"></div>
-                <span>A Parent Advocacy Initiative</span>
-            </div>
-            <h1>Beyond Good Intentions: <em>A Governance Imperative</em></h1>
-            <p class="hero-subtitle">Student safety can no longer rest on individual heroism or reactive measures. It's time for systematic, accountable, and verifiable institutional standardsâ€”starting with the adults who spend the most time with our children.</p>
-            <div class="hero-stats">
-                <div class="hero-stat">
-                    <div class="hero-stat-number" id="counter1">13,892</div>
-                    <div class="hero-stat-label">Student suicides in India in 2023</div>
-                </div>
-                <div class="hero-stat">
-                    <div class="hero-stat-number">65%</div>
-                    <div class="hero-stat-label">Increase over the past decade</div>
-                </div>
-                <div class="hero-stat">
-                    <div class="hero-stat-number">~1/hr</div>
-                    <div class="hero-stat-label">One student life lost every hour</div>
-                </div>
-            </div>
-        </div>
-        <div class="hero-scroll">
-            <span>Scroll to learn more</span>
-            <div class="hero-scroll-line"></div>
-        </div>
-    </section>
+<main style="flex: 1 0 auto">
+<section style="background: #FFCB52; display: flex; flex-wrap: wrap-reverse">
+<div style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; padding: 24px 20px 28px; padding-left: max(20px, calc((100vw - 1080px) / 2)); display: flex; flex-direction: column; justify-content: center; gap: 16px; align-items: flex-start">
+<h1 style="margin: 0; font-size: clamp(38px, 5.6vw, 68px); line-height: 1; letter-spacing: -0.03em; font-weight: 900; text-wrap: balance">Schools get safer when parents show up.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.4; max-width: 420px">Learn what to ask, find other parents, and ask together.</p>
+<a href="join.html" style="background: #1A2A4F; color: #FFFFFF; text-decoration: none; font: inherit; font-weight: 800; font-size: 18px; min-height: 56px; box-sizing: border-box; padding: 0 28px; border: 0; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer">Join the movement</a>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; width: 100%; height: clamp(264px, 38vw, 520px); background: #FFFFFF"><div style="height: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 4px"><img src="assets/f8ef2dd42bc098b26471bf98325bf38c.jpg" alt="A girl feeds her mother a slice of cucumber while her father laughs" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 50%"><img src="assets/fdc7ea43c3c858ca9a8b69d80acd0966.jpg" alt="A mother and father laugh with their son and daughter on the sofa" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 50%"><img src="assets/727024be77d4cce45d5b0754f2f4a1e6.jpg" alt="Parents read a book with their two children" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 50%"><img src="assets/95d4d0ab28e328b42944dd6bc78ad1bd.jpg" alt="A mother and her teenage son laugh together" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 10%"></div></div>
+</section>
+<section style="background: #FFFFFF"><div style="width: 100%; max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 24px 20px 32px"><h2 style="margin: 0; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.12; letter-spacing: -0.015em; font-weight: 800; text-wrap: balance">What do you need today?</h2><div style="margin-top: 12px; border-top: 3px solid #1A2A4F; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); column-gap: 48px"><a href="topics.html" style="display: flex; gap: 16px; align-items: center; min-height: 64px; padding: 14px 0; box-sizing: border-box; border-bottom: 1px solid #B9C0CF; color: #1A2A4F; text-decoration: none"><span style="flex: 1 1 0; min-width: 0"><strong style="display: block; font-size: 20px; line-height: 1.25; font-weight: 800">I’m worried about my child</strong></span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><path d="M4 11h13M12 5l6 6-6 6" fill="none" stroke="#1A2A4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a href="check.html" style="display: flex; gap: 16px; align-items: center; min-height: 64px; padding: 14px 0; box-sizing: border-box; border-bottom: 1px solid #B9C0CF; color: #1A2A4F; text-decoration: none"><span style="flex: 1 1 0; min-width: 0"><strong style="display: block; font-size: 20px; line-height: 1.25; font-weight: 800">I want to check my school</strong></span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><path d="M4 11h13M12 5l6 6-6 6" fill="none" stroke="#1A2A4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a href="join.html" style="display: flex; gap: 16px; align-items: center; min-height: 64px; padding: 14px 0; box-sizing: border-box; border-bottom: 1px solid #B9C0CF; color: #1A2A4F; text-decoration: none"><span style="flex: 1 1 0; min-width: 0"><strong style="display: block; font-size: 20px; line-height: 1.25; font-weight: 800">I want to meet other parents</strong></span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><path d="M4 11h13M12 5l6 6-6 6" fill="none" stroke="#1A2A4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a href="letter.html" style="display: flex; gap: 16px; align-items: center; min-height: 64px; padding: 14px 0; box-sizing: border-box; border-bottom: 1px solid #B9C0CF; color: #1A2A4F; text-decoration: none"><span style="flex: 1 1 0; min-width: 0"><strong style="display: block; font-size: 20px; line-height: 1.25; font-weight: 800">I want to write to the school</strong></span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><path d="M4 11h13M12 5l6 6-6 6" fill="none" stroke="#1A2A4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div></div></section>
+</main>
+<footer style="background: #1A2A4F; color: #C9D0E0; font-size: 15px"><div style="width: 100%; max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 20px; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: space-between"><label style="flex: 1 1 100%; display: flex; gap: 12px; align-items: center; color: #FFFFFF; font-weight: 700; font-size: 16px">Edition<select style="font: inherit; font-weight: 400; min-height: 46px; flex: 0 1 230px; min-width: 0; padding: 0 12px; border: 0; border-radius: 6px; background: #FFFFFF; color: #1A2A4F"><option value="me">Middle East</option><option value="in">India</option><option value="ap">Asia Pacific</option><option value="na">US and Canada</option><option value="all" selected="">International</option></select></label><span>Run by [LEGAL ENTITY]</span><span style="display: flex; gap: 20px"><a href="about.html" style="color: #FFFFFF; min-height: 44px; display: inline-flex; align-items: center">About us</a><a href="donate.html" style="color: #FFFFFF; min-height: 44px; display: inline-flex; align-items: center">Donate</a></span></div></footer>
+<nav class="on-phone" aria-label="Quick links" style="position: sticky; bottom: 0; display: flex; background: #FFFFFF; border-top: 2px solid #1A2A4F"><a href="index.html" aria-current="page" style="flex: 1 1 0; min-width: 0; min-height: 60px; color: #1A2A4F; background: #FFCB52; text-decoration: none; font-size: 13px; line-height: 1; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 12 5l8 7v8h-5v-5H9v5H4Z" fill="none" stroke="#1A2A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Home</a><a href="topics.html" style="flex: 1 1 0; min-width: 0; min-height: 60px; color: #1A2A4F; background: #FFFFFF; text-decoration: none; font-size: 13px; line-height: 1; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-4 4v-4H4Z" fill="none" stroke="#1A2A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Topics</a><a href="check.html" style="flex: 1 1 0; min-width: 0; min-height: 60px; color: #1A2A4F; background: #FFFFFF; text-decoration: none; font-size: 13px; line-height: 1; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4ZM8 12l3 3 5-6" fill="none" stroke="#1A2A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Check</a><a href="guides.html" style="flex: 1 1 0; min-width: 0; min-height: 60px; color: #1A2A4F; background: #FFFFFF; text-decoration: none; font-size: 13px; line-height: 1; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1ZM12 6v14" fill="none" stroke="#1A2A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Guides</a><a href="join.html" style="flex: 1 1 0; min-width: 0; min-height: 60px; color: #1A2A4F; background: #FFFFFF; text-decoration: none; font-size: 13px; line-height: 1; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="#1A2A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Join</a></nav>
+</div>
+</div>
+<template id="dc-tpl">
+<div style="font-family: Overpass, 'Trebuchet MS', Arial, sans-serif; color: #1A2A4F; background: #FFFFFF; font-size: 17px; line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column">
+<a href="help.html" style="background: #1A2A4F; color: #FFFFFF; text-decoration: none; min-height: 44px; padding: 0 20px; display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 16px">Child in danger? <strong style="color: #FFCB52; text-decoration: underline">Get help now</strong></a>
+<header style="background: #FFFFFF; border-bottom: 1px solid #B9C0CF">
+<div style="width: 100%; max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 10px 20px; display: flex; gap: 16px; align-items: center; justify-content: space-between">
+<a href="index.html" style="display: flex; gap: 10px; align-items: center; color: #1A2A4F; text-decoration: none; font-weight: 900; font-size: 18px; line-height: 1.05"><svg width="44" height="44" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 3 48 21V49H4V21Z" fill="#1A2A4F" stroke="#1A2A4F" stroke-width="4" stroke-linejoin="round"></path><circle cx="20" cy="20" r="4.5" fill="#FFCB52"></circle><path d="M20 27v9M20 36l-4 9M20 36l4 9M20 29l10 6" stroke="#FFCB52" stroke-width="4" stroke-linecap="round" fill="none"></path><circle cx="34" cy="28" r="3.5" fill="#FFCB52"></circle><path d="M34 34v5M34 39l-2.500 6M34 39l2.500 6" stroke="#FFCB52" stroke-width="3.5" stroke-linecap="round" fill="none"></path></svg><span>Parents for<br>Safe Schools<span style="display: block; margin-top: 3px; font-size: 14px; font-weight: 600">{{editionName}}</span></span></a>
+<nav class="on-wide" aria-label="Main" style="display: flex; gap: 24px; align-items: center; font-weight: 700"><a href="topics.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">Safety topics</a><a href="check.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">School check</a><a href="guides.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">Guides</a><a href="events.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">Events</a><a href="stories.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">Stories</a><a href="about.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">About us</a><a href="join.html" style="background: #1A2A4F; color: #FFFFFF; text-decoration: none; font: inherit; font-weight: 800; font-size: 18px; min-height: 56px; box-sizing: border-box; padding: 0 28px; border: 0; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; min-height: 48px">Join</a></nav>
+<button class="on-phone" type="button" aria-expanded="{{menuExpanded}}" onClick="{{toggleMenu}}" style="font: inherit; font-weight: 700; min-height: 44px; min-width: 84px; padding: 0 16px; border: 2px solid #1A2A4F; border-radius: 6px; background: #FFFFFF; color: #1A2A4F; cursor: pointer">{{menuLabel}}</button>
+</div>
+</header>
+<template data-if value="{{menuOpen}}">
+<nav aria-label="All pages" style="background: #1A2A4F; padding: 8px 20px 20px"><a href="topics.html" style="color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 700; min-height: 52px; display: flex; align-items: center; border-bottom: 1px solid #46557A">Safety topics</a><a href="check.html" style="color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 700; min-height: 52px; display: flex; align-items: center; border-bottom: 1px solid #46557A">School check</a><a href="guides.html" style="color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 700; min-height: 52px; display: flex; align-items: center; border-bottom: 1px solid #46557A">Guides</a><a href="events.html" style="color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 700; min-height: 52px; display: flex; align-items: center; border-bottom: 1px solid #46557A">Events</a><a href="stories.html" style="color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 700; min-height: 52px; display: flex; align-items: center; border-bottom: 1px solid #46557A">Stories</a><a href="letter.html" style="color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 700; min-height: 52px; display: flex; align-items: center; border-bottom: 1px solid #46557A">Letter to your school</a><a href="donate.html" style="color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 700; min-height: 52px; display: flex; align-items: center; border-bottom: 1px solid #46557A">Donate</a><a href="about.html" style="color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 700; min-height: 52px; display: flex; align-items: center; border-bottom: 1px solid #46557A">About us</a><a href="help.html" style="color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 700; min-height: 52px; display: flex; align-items: center; border-bottom: 1px solid #46557A">Get help now</a></nav>
+</template>
+<main style="flex: 1 0 auto">
+<section style="background: #FFCB52; display: flex; flex-wrap: wrap-reverse">
+<div style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; padding: 24px 20px 28px; padding-left: max(20px, calc((100vw - 1080px) / 2)); display: flex; flex-direction: column; justify-content: center; gap: 16px; align-items: flex-start">
+<h1 style="margin: 0; font-size: clamp(38px, 5.6vw, 68px); line-height: 1; letter-spacing: -0.03em; font-weight: 900; text-wrap: balance">Schools get safer when parents show up.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.4; max-width: 420px">Learn what to ask, find other parents, and ask together.</p>
+<a href="join.html" style="background: #1A2A4F; color: #FFFFFF; text-decoration: none; font: inherit; font-weight: 800; font-size: 18px; min-height: 56px; box-sizing: border-box; padding: 0 28px; border: 0; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer">Join the movement</a>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; width: 100%; height: clamp(264px, 38vw, 520px); background: #FFFFFF"><template data-if value="{{meOn}}"><div style="height: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 4px"><img src="assets/f8ef2dd42bc098b26471bf98325bf38c.jpg" alt="A girl feeds her mother a slice of cucumber while her father laughs" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 50%"><img src="assets/b2d46bf1234cef0f89bae8cf678a5d36.jpg" alt="Parents and two children share breakfast" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 30%"><img src="assets/fdc7ea43c3c858ca9a8b69d80acd0966.jpg" alt="A mother and father laugh with their son and daughter on the sofa" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 50%"><img src="assets/727024be77d4cce45d5b0754f2f4a1e6.jpg" alt="Parents read a book with their two children" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 50%"></div></template><template data-if value="{{inOn}}"><div style="height: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 4px"><img src="assets/fdc7ea43c3c858ca9a8b69d80acd0966.jpg" alt="A mother and father laugh with their son and daughter on the sofa" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 50%"><img src="assets/87ab5013cc968313223f302818a0be8c.jpg" alt="A mother and father rest on the sofa with their two daughters" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 20%"><img src="assets/f8ef2dd42bc098b26471bf98325bf38c.jpg" alt="A girl feeds her mother a slice of cucumber while her father laughs" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 50%"><img src="assets/727024be77d4cce45d5b0754f2f4a1e6.jpg" alt="Parents read a book with their two children" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 50%"></div></template><template data-if value="{{apOn}}"><div style="height: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 4px"><img src="assets/727024be77d4cce45d5b0754f2f4a1e6.jpg" alt="Parents read a book with their two children" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 50%"><img src="assets/84ad76d9d9ab7c7dede9619e5e44c25b.jpg" alt="Parents pack the car with their son and daughter" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 20%"><img src="assets/2fcc83d04070242558dec6d225e2663a.jpg" alt="Parents walk home with their two children" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 60% 10%"><img src="assets/fdc7ea43c3c858ca9a8b69d80acd0966.jpg" alt="A mother and father laugh with their son and daughter on the sofa" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 50%"></div></template><template data-if value="{{naOn}}"><div style="height: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 4px"><img src="assets/95d4d0ab28e328b42944dd6bc78ad1bd.jpg" alt="A mother and her teenage son laugh together" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 10%"><img src="assets/7afc9e4dd04611814d04492fad79b055.jpg" alt="A mother helps her son with his homework" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 0%"><img src="assets/727024be77d4cce45d5b0754f2f4a1e6.jpg" alt="Parents read a book with their two children" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 50%"><img src="assets/fdc7ea43c3c858ca9a8b69d80acd0966.jpg" alt="A mother and father laugh with their son and daughter on the sofa" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 50%"></div></template><template data-if value="{{allOn}}"><div style="height: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 4px"><img src="assets/f8ef2dd42bc098b26471bf98325bf38c.jpg" alt="A girl feeds her mother a slice of cucumber while her father laughs" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 50%"><img src="assets/fdc7ea43c3c858ca9a8b69d80acd0966.jpg" alt="A mother and father laugh with their son and daughter on the sofa" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 50%"><img src="assets/727024be77d4cce45d5b0754f2f4a1e6.jpg" alt="Parents read a book with their two children" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 50%"><img src="assets/95d4d0ab28e328b42944dd6bc78ad1bd.jpg" alt="A mother and her teenage son laugh together" style="display: block; object-fit: cover; width: 100%; height: 100%; min-height: 0; object-position: 50% 10%"></div></template></div>
+</section>
+<section style="background: #FFFFFF"><div style="width: 100%; max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 24px 20px 32px"><h2 style="margin: 0; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.12; letter-spacing: -0.015em; font-weight: 800; text-wrap: balance">What do you need today?</h2><div style="margin-top: 12px; border-top: 3px solid #1A2A4F; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); column-gap: 48px"><a href="topics.html" style="display: flex; gap: 16px; align-items: center; min-height: 64px; padding: 14px 0; box-sizing: border-box; border-bottom: 1px solid #B9C0CF; color: #1A2A4F; text-decoration: none"><span style="flex: 1 1 0; min-width: 0"><strong style="display: block; font-size: 20px; line-height: 1.25; font-weight: 800">I’m worried about my child</strong></span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><path d="M4 11h13M12 5l6 6-6 6" fill="none" stroke="#1A2A4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a href="check.html" style="display: flex; gap: 16px; align-items: center; min-height: 64px; padding: 14px 0; box-sizing: border-box; border-bottom: 1px solid #B9C0CF; color: #1A2A4F; text-decoration: none"><span style="flex: 1 1 0; min-width: 0"><strong style="display: block; font-size: 20px; line-height: 1.25; font-weight: 800">I want to check my school</strong></span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><path d="M4 11h13M12 5l6 6-6 6" fill="none" stroke="#1A2A4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a href="join.html" style="display: flex; gap: 16px; align-items: center; min-height: 64px; padding: 14px 0; box-sizing: border-box; border-bottom: 1px solid #B9C0CF; color: #1A2A4F; text-decoration: none"><span style="flex: 1 1 0; min-width: 0"><strong style="display: block; font-size: 20px; line-height: 1.25; font-weight: 800">I want to meet other parents</strong></span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><path d="M4 11h13M12 5l6 6-6 6" fill="none" stroke="#1A2A4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a href="letter.html" style="display: flex; gap: 16px; align-items: center; min-height: 64px; padding: 14px 0; box-sizing: border-box; border-bottom: 1px solid #B9C0CF; color: #1A2A4F; text-decoration: none"><span style="flex: 1 1 0; min-width: 0"><strong style="display: block; font-size: 20px; line-height: 1.25; font-weight: 800">I want to write to the school</strong></span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><path d="M4 11h13M12 5l6 6-6 6" fill="none" stroke="#1A2A4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div></div></section>
+</main>
+<footer style="background: #1A2A4F; color: #C9D0E0; font-size: 15px"><div style="width: 100%; max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 20px; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: space-between"><label style="flex: 1 1 100%; display: flex; gap: 12px; align-items: center; color: #FFFFFF; font-weight: 700; font-size: 16px">Edition<select onChange="{{setEdition}}" value="{{edition}}" style="font: inherit; font-weight: 400; min-height: 46px; flex: 0 1 230px; min-width: 0; padding: 0 12px; border: 0; border-radius: 6px; background: #FFFFFF; color: #1A2A4F"><option value="me">Middle East</option><option value="in">India</option><option value="ap">Asia Pacific</option><option value="na">US and Canada</option><option value="all">International</option></select></label><span>Run by [LEGAL ENTITY]</span><span style="display: flex; gap: 20px"><a href="about.html" style="color: #FFFFFF; min-height: 44px; display: inline-flex; align-items: center">About us</a><a href="donate.html" style="color: #FFFFFF; min-height: 44px; display: inline-flex; align-items: center">Donate</a></span></div></footer>
+<nav class="on-phone" aria-label="Quick links" style="position: sticky; bottom: 0; display: flex; background: #FFFFFF; border-top: 2px solid #1A2A4F"><a href="index.html" aria-current="page" style="flex: 1 1 0; min-width: 0; min-height: 60px; color: #1A2A4F; background: #FFCB52; text-decoration: none; font-size: 13px; line-height: 1; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 12 5l8 7v8h-5v-5H9v5H4Z" fill="none" stroke="#1A2A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Home</a><a href="topics.html" style="flex: 1 1 0; min-width: 0; min-height: 60px; color: #1A2A4F; background: #FFFFFF; text-decoration: none; font-size: 13px; line-height: 1; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-4 4v-4H4Z" fill="none" stroke="#1A2A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Topics</a><a href="check.html" style="flex: 1 1 0; min-width: 0; min-height: 60px; color: #1A2A4F; background: #FFFFFF; text-decoration: none; font-size: 13px; line-height: 1; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4ZM8 12l3 3 5-6" fill="none" stroke="#1A2A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Check</a><a href="guides.html" style="flex: 1 1 0; min-width: 0; min-height: 60px; color: #1A2A4F; background: #FFFFFF; text-decoration: none; font-size: 13px; line-height: 1; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1ZM12 6v14" fill="none" stroke="#1A2A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Guides</a><a href="join.html" style="flex: 1 1 0; min-width: 0; min-height: 60px; color: #1A2A4F; background: #FFFFFF; text-decoration: none; font-size: 13px; line-height: 1; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="#1A2A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Join</a></nav>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { menu: false, edition: '' }; }
+tz() { try { return (Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) { return ''; } }
+detect() {
+const tz = this.tz();
+const has = (list) => list.split(' ').includes(tz.split('/').pop());
+if (has('Dubai Riyadh Qatar Kuwait Bahrain Muscat Aden Baghdad Amman Beirut Damascus Jerusalem Gaza Hebron Cairo Tehran')) return 'me';
+if (has('Kolkata Calcutta')) return 'in';
+if (has('Singapore Kuala_Lumpur Kuching Hong_Kong Seoul Jakarta Pontianak Makassar Jayapura Bangkok Ho_Chi_Minh Saigon Manila Phnom_Penh Vientiane Yangon Rangoon Brunei Dili Macau Taipei')) return 'ap';
+if (/^America\/(Indiana|Kentucky|North_Dakota)\//.test(tz) || has('New_York Detroit Chicago Denver Boise Phoenix Los_Angeles Anchorage Juneau Honolulu Toronto Vancouver Edmonton Winnipeg Halifax Regina St_Johns Moncton Montreal Calgary Whitehorse Yellowknife Iqaluit')) return 'na';
+return 'all';
+}
+stored() { try { return window.localStorage.getItem('pfs-edition') || ''; } catch (e) { return ''; } }
+edition() {
+const set = this.props.edition;
+return this.state.edition || (set && set !== 'auto' ? set : '') || this.stored() || this.detect();
+}
+pickEdition(v) { try { window.localStorage.setItem('pfs-edition', v); } catch (e) {} this.setState({ edition: v }); }
 
-    <section class="crisis" id="crisis">
-        <div class="container">
-            <div class="section-label">
-                <div class="section-label-line"></div>
-                <span>The Reality</span>
-            </div>
-            <h2 class="section-title">This Isn't a Crisis of Caring.<br>It's a Crisis of Capacity.</h2>
-            <p class="section-subtitle">Every school has caring teachers. Every principal wants their students safe. But good intentions alone cannot protect our children.</p>
-            
-            <div class="crisis-grid">
-                <div class="crisis-quote">
-                    <blockquote>"No child should ever feel unheard or unseen in our schools. We owe them an environment that nurtures not just their intellect, but their emotional well-being."</blockquote>
-                    <cite>
-                        <strong>Delhi Education Minister</strong>
-                        <span>Following the November 2025 student tragedy</span>
-                    </cite>
-                </div>
-                <div class="crisis-content">
-                    <h3>The Pattern Repeats</h3>
-                    <p>When tragedy strikes, the response is always the same: suspension of staff, formation of committees, calls for action. Then the headlines fade, and nothing changes systemically.</p>
-                    <p>We react to crises. We don't prevent them. We train teachers to deliver curriculum, but not to recognize a student in distress.</p>
-                    <div class="crisis-highlight">
-                        <div class="crisis-highlight-stat">0 Hours</div>
-                        <p>Mental health training most teachers receiveâ€”despite spending 1,000+ hours annually with students</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+renderVals() {
+const ed = this.edition();
 
-    <section class="paradox" id="paradox">
-        <div class="container">
-            <div class="section-label">
-                <div class="section-label-line"></div>
-                <span>The Contact Hours Paradox</span>
-            </div>
-            <h2 class="section-title">The People Who See Everything,<br>Trained for Nothing</h2>
-            <p class="section-subtitle">Those who spend the most time with vulnerable populations typically receive zero mental health training.</p>
-            
-            <div class="paradox-cards">
-                <div class="paradox-card">
-                    <div class="paradox-card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                    </div>
-                    <div class="paradox-card-hours">1,000+</div>
-                    <h3>Teachers with Students</h3>
-                    <p>More waking hours than parents see their children during school weeks. First to notice changes.</p>
-                    <div class="paradox-card-training">
-                        <span class="paradox-card-training-badge">Zero MH Training</span>
-                    </div>
-                </div>
-                <div class="paradox-card">
-                    <div class="paradox-card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                    </div>
-                    <div class="paradox-card-hours">600+</div>
-                    <h3>Faculty with College Students</h3>
-                    <p>The critical 18-25 age group when mental health issues often first emerge.</p>
-                    <div class="paradox-card-training">
-                        <span class="paradox-card-training-badge">Zero MH Training</span>
-                    </div>
-                </div>
-                <div class="paradox-card">
-                    <div class="paradox-card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-                    </div>
-                    <div class="paradox-card-hours">2,000+</div>
-                    <h3>Managers with Employees</h3>
-                    <p>Often more time than with family. Positioned to notice distress early.</p>
-                    <div class="paradox-card-training">
-                        <span class="paradox-card-training-badge">Zero MH Training</span>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="paradox-bottom">
-                <h3>This Is a Governance Failure</h3>
-                <p>We certify buildings for fire safety. We audit finances quarterly. But we have no systematic standards for the psychological safety of our children. That has to change.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="checklist-section" id="checklist">
-        <div class="container">
-            <div class="section-label">
-                <div class="section-label-line"></div>
-                <span>Parent Action Checklist</span>
-            </div>
-            <h2 class="section-title">Ask Your School <em>These Questions</em></h2>
-            <p class="section-subtitle">Complete this checklist and send it to your school. Good intentions are not enough—ask for evidence.</p>
-            
-            <div class="checklist-form-container">
-                <form id="parentChecklist" class="checklist-form">
-                    <div class="form-header">
-                        <div class="form-row">
-                            <div class="form-group required">
-                                <label for="studentGrade">Student's Grade/Class *</label>
-                                <input type="text" id="studentGrade" name="studentGrade" required placeholder="e.g., Grade 8, Class 10">
-                            </div>
-                            <div class="form-group required">
-                                <label for="schoolName">School Name *</label>
-                                <input type="text" id="schoolName" name="schoolName" required placeholder="Enter school name">
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="schoolEmail">School Email (optional)</label>
-                                <input type="email" id="schoolEmail" name="schoolEmail" placeholder="principal@school.edu">
-                            </div>
-                            <div class="form-group">
-                                <label for="parentEmail">Your Email (for your copy)</label>
-                                <input type="email" id="parentEmail" name="parentEmail" placeholder="your@email.com">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="checklist-categories">
-                        <div class="checklist-category">
-                            <div class="category-header">
-                                <div class="category-icon">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                                </div>
-                                <h3>Governance & Policies</h3>
-                            </div>
-                            <div class="checklist-items">
-                                <label class="checklist-item">
-                                    <input type="checkbox" name="check1" value="Written, board-approved policies for student wellbeing exist" checked>
-                                    <span class="checkmark"></span>
-                                    <span class="item-text">Does the school have written, board-approved policies for student wellbeing?</span>
-                                </label>
-                                <label class="checklist-item">
-                                    <input type="checkbox" name="check2" value="Grievance redressal mechanisms are documented and accessible" checked>
-                                    <span class="checkmark"></span>
-                                    <span class="item-text">Are grievance redressal mechanisms documented and accessible?</span>
-                                </label>
-                                <label class="checklist-item">
-                                    <input type="checkbox" name="check3" value="Anti-bullying policy addresses teacher-student interactions" checked>
-                                    <span class="checkmark"></span>
-                                    <span class="item-text">Is there an anti-bullying policy that addresses teacher-student interactions?</span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <div class="checklist-category">
-                            <div class="category-header">
-                                <div class="category-icon">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                                </div>
-                                <h3>Teacher Training</h3>
-                            </div>
-                            <div class="checklist-items">
-                                <label class="checklist-item">
-                                    <input type="checkbox" name="check4" value="Teachers have received mental health gatekeeper training" checked>
-                                    <span class="checkmark"></span>
-                                    <span class="item-text">What percentage of teachers have received mental health gatekeeper training?</span>
-                                </label>
-                                <label class="checklist-item">
-                                    <input type="checkbox" name="check5" value="Training hours for teachers are documented" checked>
-                                    <span class="checkmark"></span>
-                                    <span class="item-text">How many hours of training have teachers received?</span>
-                                </label>
-                                <label class="checklist-item">
-                                    <input type="checkbox" name="check6" value="Training is accredited by a recognized professional body" checked>
-                                    <span class="checkmark"></span>
-                                    <span class="item-text">Is this training accredited by a recognized professional body?</span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <div class="checklist-category">
-                            <div class="category-header">
-                                <div class="category-icon">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                                </div>
-                                <h3>Crisis Response</h3>
-                            </div>
-                            <div class="checklist-items">
-                                <label class="checklist-item">
-                                    <input type="checkbox" name="check7" value="Documented crisis response protocol exists" checked>
-                                    <span class="checkmark"></span>
-                                    <span class="item-text">Is there a documented crisis response protocol?</span>
-                                </label>
-                                <label class="checklist-item">
-                                    <input type="checkbox" name="check8" value="Trained crisis response team exists" checked>
-                                    <span class="checkmark"></span>
-                                    <span class="item-text">Does the school have a trained crisis response team?</span>
-                                </label>
-                                <label class="checklist-item">
-                                    <input type="checkbox" name="check9" value="Crisis simulation exercises are conducted regularly" checked>
-                                    <span class="checkmark"></span>
-                                    <span class="item-text">When was the last crisis simulation exercise conducted?</span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <div class="checklist-category">
-                            <div class="category-header">
-                                <div class="category-icon">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                                </div>
-                                <h3>Reporting & Escalation</h3>
-                            </div>
-                            <div class="checklist-items">
-                                <label class="checklist-item">
-                                    <input type="checkbox" name="check10" value="Confidential reporting mechanisms available for students" checked>
-                                    <span class="checkmark"></span>
-                                    <span class="item-text">Do students have access to confidential reporting mechanisms?</span>
-                                </label>
-                                <label class="checklist-item">
-                                    <input type="checkbox" name="check11" value="Escalation paths are clearly defined and documented" checked>
-                                    <span class="checkmark"></span>
-                                    <span class="item-text">Are escalation paths clearly defined and documented?</span>
-                                </label>
-                                <label class="checklist-item">
-                                    <input type="checkbox" name="check12" value="Designated wellbeing coordinator exists" checked>
-                                    <span class="checkmark"></span>
-                                    <span class="item-text">Who is the designated wellbeing coordinator?</span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <div class="checklist-category">
-                            <div class="category-header">
-                                <div class="category-icon">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-                                </div>
-                                <h3>Verification & Accountability</h3>
-                            </div>
-                            <div class="checklist-items">
-                                <label class="checklist-item">
-                                    <input type="checkbox" name="check13" value="School is certified by third-party safety standards body" checked>
-                                    <span class="checkmark"></span>
-                                    <span class="item-text">Is the school certified by any third-party safety standards body?</span>
-                                </label>
-                                <label class="checklist-item">
-                                    <input type="checkbox" name="check14" value="Annual audits of safety protocols are conducted" checked>
-                                    <span class="checkmark"></span>
-                                    <span class="item-text">Are there annual audits of safety protocols?</span>
-                                </label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="form-note">
-                        <div class="note-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                        </div>
-                        <p><strong>All items are selected by default.</strong> Uncheck any items you are not interested in or do not consider important for your inquiry. Your completed checklist will be included in the email body. A copy will also be sent to SWISS (<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="93e0e4fae0e0d3feeae0f2f5f6e0e3f2f0f6e0bdfce1f4">[email&#160;protected]</a>) for advocacy tracking.</p>
-                    </div>
-
-                    <div class="form-actions">
-                        <button type="button" class="btn btn-primary" onclick="sendChecklistEmail()">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                            <span>Send to School</span>
-                        </button>
-                        <button type="button" class="btn btn-secondary" onclick="sendCopyToSelf()">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
-                            <span>Send Copy to Myself</span>
-                        </button>
-                        <button type="button" class="btn btn-tertiary" onclick="downloadChecklistPDF()">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                            <span>Download Checklist</span>
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <section class="cta" id="action">
-        <div class="container">
-            <div class="cta-content">
-                <h2>Your Voice <em>Matters</em></h2>
-                <p>Schools respond to parent expectations. When parents ask questions, demand transparency, and advocate for standards, change happens. You don't need to wait for another tragedy to act.</p>
-                
-                <div class="cta-actions">
-                    <a href="#" class="btn btn-primary" onclick="downloadChecklist(); return false;">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                        <span>Download Parent Checklist</span>
-                    </a>
-                    <a href="/cdn-cgi/l/email-protection#097a7e607a7a4964707a686f6c7a79686a6c7a27667b6e" class="btn btn-secondary">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                        <span>Contact Us</span>
-                    </a>
-                </div>
-                
-                <div class="cta-trust">
-                    <div class="cta-trust-item">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                        <span>International CPD Accreditation</span>
-                    </div>
-                    <div class="cta-trust-item">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                        <span>Evidence-Based Research Foundation</span>
-                    </div>
-                    <div class="cta-trust-item">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                        <span>Mindful Dignity Lab Partnership</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="footer-content">
-            <div class="footer-logo">
-                <div class="footer-logo-text">
-                    <span class="footer-line1">Parents for</span>
-                    <span class="footer-line2">Safe Schools</span>
-                </div>
-            </div>
-            <p class="footer-text">Student Advocacy by <a href="https://www.safespacesfoundation.org" target="_blank">Safe Spaces Foundation</a></p>
-            <div class="footer-links">
-                <a href="mailto:swiss@mysafespaces.org">Contact</a>
-                <a href="https://www.mysafespaces.org/swiss" target="_blank">SWISS Certification</a>
-            </div>
-            <p class="footer-copyright">© 2025 Safe Spaces Foundation. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script>
-
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            navbar.classList.toggle('scrolled', window.scrollY > 50);
-        });
-
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                if (this.getAttribute('href') === '#') return;
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
-        });
-
-        function downloadChecklist() {
-            const content = `PARENTS FOR SAFE SCHOOLS
-Questions to Ask Your School About Student Safety Standards
-===============================================================
-
-GOVERNANCE & POLICIES
-[ ] Does the school have written, board-approved policies for student wellbeing?
-[ ] Are grievance redressal mechanisms documented and accessible?
-[ ] Is there an anti-bullying policy that addresses teacher-student interactions?
-
-TEACHER TRAINING
-[ ] What percentage of teachers have received mental health gatekeeper training?
-[ ] How many hours of training have teachers received?
-[ ] Is this training accredited by a recognized professional body?
-
-CRISIS RESPONSE
-[ ] Is there a documented crisis response protocol?
-[ ] Does the school have a trained crisis response team?
-[ ] When was the last crisis simulation exercise conducted?
-
-REPORTING & ESCALATION
-[ ] Do students have access to confidential reporting mechanisms?
-[ ] Are escalation paths clearly defined and documented?
-[ ] Who is the designated wellbeing coordinator?
-
-VERIFICATION & ACCOUNTABILITY
-[ ] Is the school certified by any third-party safety standards body?
-[ ] Are there annual audits of safety protocols?
-
-===============================================================
-Remember: Good intentions are not enough. Ask for evidence.
-
-Parents for Safe Schools | swiss@mysafespaces.org
-SWISS Certification | www.mysafespaces.org/swiss`;
-
-            const blob = new Blob([content], { type: 'text/plain; charset=utf-8' });
-            const url = window.URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Parent_Safety_Standards_Checklist.txt';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            window.URL.revokeObjectURL(url);
-        }
-
-        function validateMandatoryFields() {
-            const grade = document.getElementById('studentGrade').value.trim();
-            const school = document.getElementById('schoolName').value.trim();
-            
-            if (!grade || !school) {
-                alert('Please fill in both the Student\'s Grade/Class and School Name fields before sending.');
-                if (!grade) document.getElementById('studentGrade').focus();
-                else document.getElementById('schoolName').focus();
-                return false;
-            }
-            return true;
-        }
-
-        function generateChecklistEmailBody() {
-            const grade = document.getElementById('studentGrade').value.trim();
-            const school = document.getElementById('schoolName').value.trim();
-            const date = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
-            
-            const categories = {
-                'Governance & Policies': ['check1', 'check2', 'check3'],
-                'Teacher Training': ['check4', 'check5', 'check6'],
-                'Crisis Response': ['check7', 'check8', 'check9'],
-                'Reporting & Escalation': ['check10', 'check11', 'check12'],
-                'Verification & Accountability': ['check13', 'check14']
-            };
-
-            const questions = {
-                check1: 'Does the school have written, board-approved policies for student wellbeing?',
-                check2: 'Are grievance redressal mechanisms documented and accessible?',
-                check3: 'Is there an anti-bullying policy that addresses teacher-student interactions?',
-                check4: 'What percentage of teachers have received mental health gatekeeper training?',
-                check5: 'How many hours of training have teachers received?',
-                check6: 'Is this training accredited by a recognized professional body?',
-                check7: 'Is there a documented crisis response protocol?',
-                check8: 'Does the school have a trained crisis response team?',
-                check9: 'When was the last crisis simulation exercise conducted?',
-                check10: 'Do students have access to confidential reporting mechanisms?',
-                check11: 'Are escalation paths clearly defined and documented?',
-                check12: 'Who is the designated wellbeing coordinator?',
-                check13: 'Is the school certified by any third-party safety standards body?',
-                check14: 'Are there annual audits of safety protocols?'
-            };
-
-            let body = `PARENTS FOR SAFE SCHOOLS - STUDENT SAFETY INQUIRY\n`;
-            body += `===============================================================\n\n`;
-            body += `Date: ${date}\n`;
-            body += `School: ${school}\n`;
-            body += `Student's Grade/Class: ${grade}\n\n`;
-            body += `===============================================================\n\n`;
-            body += `Dear School Administration,\n\n`;
-            body += `As a concerned parent, I am writing to inquire about the student safety standards at ${school}. I would appreciate your response to the following questions:\n\n`;
-
-            let hasSelectedItems = false;
-
-            for (const [category, checks] of Object.entries(categories)) {
-                const selectedInCategory = checks.filter(check => {
-                    const checkbox = document.querySelector(`input[name="${check}"]`);
-                    return checkbox && checkbox.checked;
-                });
-
-                if (selectedInCategory.length > 0) {
-                    hasSelectedItems = true;
-                    body += `${category.toUpperCase()}\n`;
-                    body += `-----------------------------------------------\n`;
-                    selectedInCategory.forEach((check, index) => {
-                        body += `${index + 1}. ${questions[check]}\n`;
-                    });
-                    body += `\n`;
-                }
-            }
-
-            if (!hasSelectedItems) {
-                body += `[No specific items selected - Please review all safety standards]\n\n`;
-            }
-
-            body += `===============================================================\n\n`;
-            body += `I believe that student safety is a shared responsibility between schools and parents. I look forward to your detailed response and would appreciate documentation where available.\n\n`;
-            body += `Thank you for your commitment to student wellbeing.\n\n`;
-            body += `Warm regards,\n`;
-            body += `A Concerned Parent\n\n`;
-            body += `---------------------------------------------------------------\n`;
-            body += `This inquiry was generated using the Parents for Safe Schools checklist.\n`;
-            body += `Learn more: https://www.mysafespaces.org/swiss\n`;
-            body += `Contact: swiss@mysafespaces.org\n`;
-
-            return body;
-        }
-
-        function sendChecklistEmail() {
-            if (!validateMandatoryFields()) return;
-
-            const school = document.getElementById('schoolName').value.trim();
-            const schoolEmail = document.getElementById('schoolEmail').value.trim();
-            const body = generateChecklistEmailBody();
-            const subject = `Student Safety Standards Inquiry - ${school}`;
-            
-            let mailtoLink = `mailto:${schoolEmail || ''}?`;
-            mailtoLink += `cc=swiss@mysafespaces.org&`;
-            mailtoLink += `subject=${encodeURIComponent(subject)}&`;
-            mailtoLink += `body=${encodeURIComponent(body)}`;
-
-            window.location.href = mailtoLink;
-        }
-
-        function sendCopyToSelf() {
-            if (!validateMandatoryFields()) return;
-
-            const school = document.getElementById('schoolName').value.trim();
-            const parentEmail = document.getElementById('parentEmail').value.trim();
-            
-            if (!parentEmail) {
-                alert('Please enter your email address to send a copy to yourself.');
-                document.getElementById('parentEmail').focus();
-                return;
-            }
-
-            const body = generateChecklistEmailBody();
-            const subject = `[Your Copy] Student Safety Standards Inquiry - ${school}`;
-            
-            let mailtoLink = `mailto:${parentEmail}?`;
-            mailtoLink += `cc=swiss@mysafespaces.org&`;
-            mailtoLink += `subject=${encodeURIComponent(subject)}&`;
-            mailtoLink += `body=${encodeURIComponent(body)}`;
-
-            window.location.href = mailtoLink;
-        }
-
-        function downloadChecklistPDF() {
-            if (!validateMandatoryFields()) return;
-
-            const body = generateChecklistEmailBody();
-            const blob = new Blob([body], { type: 'text/plain; charset=utf-8' });
-            const url = window.URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            
-            const school = document.getElementById('schoolName').value.trim().replace(/[^a-zA-Z0-9]/g, '_');
-            const date = new Date().toISOString().split('T')[0];
-            a.download = `Safety_Checklist_${school}_${date}.txt`;
-            
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            window.URL.revokeObjectURL(url);
-        }
-
-        function animateCounter(element, target, duration = 2000) {
-            const increment = target / (duration / 16);
-            let current = 0;
-            const timer = setInterval(() => {
-                current += increment;
-                if (current >= target) {
-                    element.textContent = target.toLocaleString();
-                    clearInterval(timer);
-                } else {
-                    element.textContent = Math.floor(current).toLocaleString();
-                }
-            }, 16);
-        }
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                    if (entry.target.id === 'counter1') animateCounter(entry.target, 13892);
-                }
-            });
-        }, { threshold: 0.2 });
-
-        document.querySelectorAll('.crisis-grid, .paradox-cards, .paradox-bottom, .checklist-form-container').forEach(el => {
-            el.style.op
+return {
+edition: ed,
+editionName: {"me": "Middle East", "in": "India", "ap": "Asia Pacific", "na": "US and Canada", "all": "International"}[ed],
+setEdition: (e) => this.pickEdition(e.target.value),
+menuOpen: this.state.menu,
+menuExpanded: this.state.menu ? 'true' : 'false',
+menuLabel: this.state.menu ? 'Close' : 'Menu',
+toggleMenu: () => this.setState({ menu: !this.state.menu }),
+meOn: ed === 'me',
+inOn: ed === 'in',
+apOn: ed === 'ap',
+naOn: ed === 'na',
+allOn: ed === 'all' 
+};
+}
+}
+</script>
+<script src="js/dc.js"></script>
+</body>
+</html>
