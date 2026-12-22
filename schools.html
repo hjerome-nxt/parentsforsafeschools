@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School directory: Parents for Safe Schools</title>
+<meta name="description" content="Search schools and see what the My Safe Spaces directory says about each one, including SWISS status.">
+<meta name="theme-color" content="#1A2A4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap">
+<style>
+body{margin:0}
+a{color:#1D4FB8}a:hover{color:#143A8A}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1D4FB8;outline-offset:2px}
+.on-wide{display:none!important}
+@media (min-width:900px){.on-wide{display:flex!important}.on-phone{display:none!important}}
+</style>
+</head>
+<body>
+<div id="app" data-prerendered>
+<div style="font-family: Overpass, 'Trebuchet MS', Arial, sans-serif; color: #1A2A4F; background: #FFFFFF; font-size: 17px; line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column">
+<a href="help.html" style="background: #1A2A4F; color: #FFFFFF; text-decoration: none; min-height: 44px; padding: 0 20px; display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 16px">Child in danger? <strong style="color: #FFCB52; text-decoration: underline">Get help now</strong></a>
+<header style="background: #FFFFFF; border-bottom: 1px solid #B9C0CF">
+<div style="width: 100%; max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 10px 20px; display: flex; gap: 16px; align-items: center; justify-content: space-between">
+<a href="index.html" style="display: flex; gap: 10px; align-items: center; color: #1A2A4F; text-decoration: none; font-weight: 900; font-size: 18px; line-height: 1.05"><svg width="44" height="44" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 3 48 21V49H4V21Z" fill="#1A2A4F" stroke="#1A2A4F" stroke-width="4" stroke-linejoin="round"></path><circle cx="20" cy="20" r="4.5" fill="#FFCB52"></circle><path d="M20 27v9M20 36l-4 9M20 36l4 9M20 29l10 6" stroke="#FFCB52" stroke-width="4" stroke-linecap="round" fill="none"></path><circle cx="34" cy="28" r="3.5" fill="#FFCB52"></circle><path d="M34 34v5M34 39l-2.500 6M34 39l2.500 6" stroke="#FFCB52" stroke-width="3.5" stroke-linecap="round" fill="none"></path></svg><span>Parents for<br>Safe Schools<span style="display: block; margin-top: 3px; font-size: 14px; font-weight: 600">International</span></span></a>
+<nav class="on-wide" aria-label="Main" style="display: flex; gap: 24px; align-items: center; font-weight: 700"><a href="topics.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">Safety topics</a><a href="check.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">School check</a><a href="guides.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">Guides</a><a href="events.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">Events</a><a href="stories.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">Stories</a><a href="about.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">About us</a><a href="join.html" style="background: #1A2A4F; color: #FFFFFF; text-decoration: none; font: inherit; font-weight: 800; font-size: 18px; min-height: 56px; box-sizing: border-box; padding: 0 28px; border: 0; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; min-height: 48px">Join</a></nav>
+<button class="on-phone" type="button" aria-expanded="false" style="font: inherit; font-weight: 700; min-height: 44px; min-width: 84px; padding: 0 16px; border: 2px solid #1A2A4F; border-radius: 6px; background: #FFFFFF; color: #1A2A4F; cursor: pointer">Menu</button>
+</div>
+</header>
+
+<main style="flex: 1 0 auto">
+<section style="background: #FFCB52"><div style="width: 100%; max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 28px 20px 24px; display: flex; flex-direction: column; gap: 12px">
+<h1 style="margin: 0; font-size: clamp(38px, 5.6vw, 68px); line-height: 1; letter-spacing: -0.03em; font-weight: 900; text-wrap: balance">Find a school</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.4; max-width: 620px">Search 6,670 schools by name or town.</p>
+<form role="search" style="display: flex; flex-direction: column; gap: 8px; max-width: 620px">
+<label for="q" style="font-weight: 700">School name or town</label>
+<div style="display: flex; gap: 8px"><input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" value="" placeholder="For example: Chennai" style="font: inherit; min-height: 52px; box-sizing: border-box; padding: 0 14px; border: 2px solid #1A2A4F; border-radius: 6px; background: #FFFFFF; color: #1A2A4F; flex: 1 1 auto; min-width: 0; width: 100%"><button type="submit" style="background: #1A2A4F; color: #FFFFFF; text-decoration: none; font: inherit; font-weight: 800; font-size: 18px; min-height: 56px; box-sizing: border-box; padding: 0 28px; border: 0; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; padding: 0 18px">Search</button></div>
+</form>
+</div></section>
+<section style="background: #FFFFFF"><div style="width: 100%; max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 16px 20px 32px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<label style="display: flex; gap: 8px; align-items: center; font-weight: 700">Country<select style="font: inherit; min-height: 52px; box-sizing: border-box; padding: 0 14px; border: 2px solid #1A2A4F; border-radius: 6px; background: #FFFFFF; color: #1A2A4F; min-height: 44px; font-weight: 400; max-width: 200px"><option value="" selected="">All</option><option value="GH">Ghana</option><option value="IN">India</option><option value="JP">Japan</option><option value="KW">Kuwait</option><option value="MY">Malaysia</option><option value="NP">Nepal</option><option value="QA">Qatar</option><option value="SA">Saudi Arabia</option><option value="SG">Singapore</option><option value="TH">Thailand</option><option value="UG">Uganda</option><option value="AE">United Arab Emirates</option></select></label>
+<label style="display: flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer"><input type="checkbox" style="width: 24px; height: 24px; margin: 0; accent-color: #1A2A4F">SWISS schools only</label>
+</div>
+<p aria-live="polite" style="margin: 0; font-weight: 700">Type a school name or a town.</p>
+
+
+
+<button type="button" style="background: #1A2A4F; color: #FFFFFF; text-decoration: none; font: inherit; font-weight: 800; font-size: 18px; min-height: 56px; box-sizing: border-box; padding: 0 28px; border: 0; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; background: #FFFFFF; color: #1A2A4F; border: 2px solid #1A2A4F; align-self: flex-start; min-height: 48px">See the SWISS schools</button>
+<p style="margin: 8px 0 0; font-size: 15px; color: #46557A">From the <a href="https://www.mysafespaces.org/schools/directory/">My Safe Spaces schools directory</a>, as it stood on 22 December 2026. A school marked Listed for information has not been assessed by My Safe Spaces. <a href="check.html">Check your school</a> with our six questions.</p>
+</div></section>
+</main>
+<footer style="background: #1A2A4F; color: #C9D0E0; font-size: 15px"><div style="width: 100%; max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 20px; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: space-between"><label style="flex: 1 1 100%; display: flex; gap: 12px; align-items: center; color: #FFFFFF; font-weight: 700; font-size: 16px">Edition<select style="font: inherit; font-weight: 400; min-height: 46px; flex: 0 1 230px; min-width: 0; padding: 0 12px; border: 0; border-radius: 6px; background: #FFFFFF; color: #1A2A4F"><option value="me">Middle East</option><option value="in">India</option><option value="ap">Asia Pacific</option><option value="na">US and Canada</option><option value="all" selected="">International</option></select></label><span>Run by [LEGAL ENTITY]</span><span style="display: flex; gap: 20px"><a href="about.html" style="color: #FFFFFF; min-height: 44px; display: inline-flex; align-items: center">About us</a><a href="donate.html" style="color: #FFFFFF; min-height: 44px; display: inline-flex; align-items: center">Donate</a></span></div></footer>
+<nav class="on-phone" aria-label="Quick links" style="position: sticky; bottom: 0; display: flex; background: #FFFFFF; border-top: 2px solid #1A2A4F"><a href="index.html" style="flex: 1 1 0; min-width: 0; min-height: 60px; color: #1A2A4F; background: #FFFFFF; text-decoration: none; font-size: 13px; line-height: 1; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 12 5l8 7v8h-5v-5H9v5H4Z" fill="none" stroke="#1A2A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Home</a><a href="topics.html" style="flex: 1 1 0; min-width: 0; min-height: 60px; color: #1A2A4F; background: #FFFFFF; text-decoration: none; font-size: 13px; line-height: 1; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-4 4v-4H4Z" fill="none" stroke="#1A2A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Topics</a><a href="check.html" style="flex: 1 1 0; min-width: 0; min-height: 60px; color: #1A2A4F; background: #FFFFFF; text-decoration: none; font-size: 13px; line-height: 1; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4ZM8 12l3 3 5-6" fill="none" stroke="#1A2A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Check</a><a href="guides.html" style="flex: 1 1 0; min-width: 0; min-height: 60px; color: #1A2A4F; background: #FFFFFF; text-decoration: none; font-size: 13px; line-height: 1; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1ZM12 6v14" fill="none" stroke="#1A2A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Guides</a><a href="join.html" style="flex: 1 1 0; min-width: 0; min-height: 60px; color: #1A2A4F; background: #FFFFFF; text-decoration: none; font-size: 13px; line-height: 1; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="#1A2A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Join</a></nav>
+</div>
+</div>
+<template id="dc-tpl">
+<div style="font-family: Overpass, 'Trebuchet MS', Arial, sans-serif; color: #1A2A4F; background: #FFFFFF; font-size: 17px; line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column">
+<a href="help.html" style="background: #1A2A4F; color: #FFFFFF; text-decoration: none; min-height: 44px; padding: 0 20px; display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 16px">Child in danger? <strong style="color: #FFCB52; text-decoration: underline">Get help now</strong></a>
+<header style="background: #FFFFFF; border-bottom: 1px solid #B9C0CF">
+<div style="width: 100%; max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 10px 20px; display: flex; gap: 16px; align-items: center; justify-content: space-between">
+<a href="index.html" style="display: flex; gap: 10px; align-items: center; color: #1A2A4F; text-decoration: none; font-weight: 900; font-size: 18px; line-height: 1.05"><svg width="44" height="44" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 3 48 21V49H4V21Z" fill="#1A2A4F" stroke="#1A2A4F" stroke-width="4" stroke-linejoin="round"></path><circle cx="20" cy="20" r="4.5" fill="#FFCB52"></circle><path d="M20 27v9M20 36l-4 9M20 36l4 9M20 29l10 6" stroke="#FFCB52" stroke-width="4" stroke-linecap="round" fill="none"></path><circle cx="34" cy="28" r="3.5" fill="#FFCB52"></circle><path d="M34 34v5M34 39l-2.500 6M34 39l2.500 6" stroke="#FFCB52" stroke-width="3.5" stroke-linecap="round" fill="none"></path></svg><span>Parents for<br>Safe Schools<span style="display: block; margin-top: 3px; font-size: 14px; font-weight: 600">{{editionName}}</span></span></a>
+<nav class="on-wide" aria-label="Main" style="display: flex; gap: 24px; align-items: center; font-weight: 700"><a href="topics.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">Safety topics</a><a href="check.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">School check</a><a href="guides.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">Guides</a><a href="events.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">Events</a><a href="stories.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">Stories</a><a href="about.html" style="color: #1A2A4F; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 3px; min-height: 44px; display: inline-flex; align-items: center">About us</a><a href="join.html" style="background: #1A2A4F; color: #FFFFFF; text-decoration: none; font: inherit; font-weight: 800; font-size: 18px; min-height: 56px; box-sizing: border-box; padding: 0 28px; border: 0; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; min-height: 48px">Join</a></nav>
+<button class="on-phone" type="button" aria-expanded="{{menuExpanded}}" onClick="{{toggleMenu}}" style="font: inherit; font-weight: 700; min-height: 44px; min-width: 84px; padding: 0 16px; border: 2px solid #1A2A4F; border-radius: 6px; background: #FFFFFF; color: #1A2A4F; cursor: pointer">{{menuLabel}}</button>
+</div>
+</header>
+<template data-if value="{{menuOpen}}">
+<nav aria-label="All pages" style="background: #1A2A4F; padding: 8px 20px 20px"><a href="topics.html" style="color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 700; min-height: 52px; display: flex; align-items: center; border-bottom: 1px solid #46557A">Safety topics</a><a href="check.html" style="color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 700; min-height: 52px; display: flex; align-items: center; border-bottom: 1px solid #46557A">School check</a><a href="schools.html" style="color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 700; min-height: 52px; display: flex; align-items: center; border-bottom: 1px solid #46557A">School directory</a><a href="guides.html" style="color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 700; min-height: 52px; display: flex; align-items: center; border-bottom: 1px solid #46557A">Guides</a><a href="events.html" style="color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 700; min-height: 52px; display: flex; align-items: center; border-bottom: 1px solid #46557A">Events</a><a href="stories.html" style="color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 700; min-height: 52px; display: flex; align-items: center; border-bottom: 1px solid #46557A">Stories</a><a href="letter.html" style="color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 700; min-height: 52px; display: flex; align-items: center; border-bottom: 1px solid #46557A">Letter to your school</a><a href="donate.html" style="color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 700; min-height: 52px; display: flex; align-items: center; border-bottom: 1px solid #46557A">Donate</a><a href="about.html" style="color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 700; min-height: 52px; display: flex; align-items: center; border-bottom: 1px solid #46557A">About us</a><a href="help.html" style="color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 700; min-height: 52px; display: flex; align-items: center; border-bottom: 1px solid #46557A">Get help now</a></nav>
+</template>
+<main style="flex: 1 0 auto">
+<section style="background: #FFCB52"><div style="width: 100%; max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 28px 20px 24px; display: flex; flex-direction: column; gap: 12px">
+<h1 style="margin: 0; font-size: clamp(38px, 5.6vw, 68px); line-height: 1; letter-spacing: -0.03em; font-weight: 900; text-wrap: balance">Find a school</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.4; max-width: 620px">Search {{countText}} schools by name or town.</p>
+<form role="search" onSubmit="{{submit}}" style="display: flex; flex-direction: column; gap: 8px; max-width: 620px">
+<label for="q" style="font-weight: 700">School name or town</label>
+<div style="display: flex; gap: 8px"><input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" value="{{q}}" onInput="{{typed}}" placeholder="For example: Chennai" style="font: inherit; min-height: 52px; box-sizing: border-box; padding: 0 14px; border: 2px solid #1A2A4F; border-radius: 6px; background: #FFFFFF; color: #1A2A4F; flex: 1 1 auto; min-width: 0; width: 100%"><button type="submit" style="background: #1A2A4F; color: #FFFFFF; text-decoration: none; font: inherit; font-weight: 800; font-size: 18px; min-height: 56px; box-sizing: border-box; padding: 0 28px; border: 0; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; padding: 0 18px">Search</button></div>
+</form>
+</div></section>
+<section style="background: #FFFFFF"><div style="width: 100%; max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 16px 20px 32px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<label style="display: flex; gap: 8px; align-items: center; font-weight: 700">Country<select onChange="{{pickCountry}}" value="{{country}}" style="font: inherit; min-height: 52px; box-sizing: border-box; padding: 0 14px; border: 2px solid #1A2A4F; border-radius: 6px; background: #FFFFFF; color: #1A2A4F; min-height: 44px; font-weight: 400; max-width: 200px"><option value="">All</option><template data-for list="{{countries}}" as="o"><option value="{{o.code}}">{{o.name}}</option></template></select></label>
+<label style="display: flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer"><input type="checkbox" checked="{{swissOnly}}" ref="{{syncSwiss}}" onChange="{{toggleSwiss}}" style="width: 24px; height: 24px; margin: 0; accent-color: #1A2A4F">SWISS schools only</label>
+</div>
+<p aria-live="polite" style="margin: 0; font-weight: 700">{{summary}}</p>
+<template data-if value="{{failed}}"><button type="button" onClick="{{retry}}" style="background: #1A2A4F; color: #FFFFFF; text-decoration: none; font: inherit; font-weight: 800; font-size: 18px; min-height: 56px; box-sizing: border-box; padding: 0 28px; border: 0; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; background: #FFFFFF; color: #1A2A4F; border: 2px solid #1A2A4F; align-self: flex-start; min-height: 48px">Try again</button></template>
+<template data-if value="{{hasResults}}">
+<ul style="margin: 0; padding: 0; list-style: none; border-top: 3px solid #1A2A4F"><template data-for list="{{shown}}" as="r"><li><a href="{{r.href}}" onClick="{{remember}}" style="display: flex; gap: 16px; align-items: center; min-height: 64px; padding: 12px 0; box-sizing: border-box; border-bottom: 1px solid #B9C0CF; color: #1A2A4F; text-decoration: none"><span style="flex: 1 1 0; min-width: 0"><strong style="display: block; font-size: 19px; line-height: 1.25; font-weight: 800">{{r.name}}</strong><span style="display: block; margin-top: 2px; font-size: 16px">{{r.place}}</span><span style="display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 14px; font-weight: 800; line-height: 1.4; margin-top: 6px; {{r.chip}}">{{r.label}}</span></span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><path d="M4 11h13M12 5l6 6-6 6" fill="none" stroke="#1A2A4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></li></template></ul>
+</template>
+<template data-if value="{{more}}"><button type="button" onClick="{{showMore}}" style="background: #1A2A4F; color: #FFFFFF; text-decoration: none; font: inherit; font-weight: 800; font-size: 18px; min-height: 56px; box-sizing: border-box; padding: 0 28px; border: 0; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; background: #FFFFFF; color: #1A2A4F; border: 2px solid #1A2A4F; min-height: 52px">{{moreLabel}}</button></template>
+<template data-if value="{{idle}}"><button type="button" onClick="{{seeSwiss}}" style="background: #1A2A4F; color: #FFFFFF; text-decoration: none; font: inherit; font-weight: 800; font-size: 18px; min-height: 56px; box-sizing: border-box; padding: 0 28px; border: 0; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; background: #FFFFFF; color: #1A2A4F; border: 2px solid #1A2A4F; align-self: flex-start; min-height: 48px">See the SWISS schools</button></template>
+<p style="margin: 8px 0 0; font-size: 15px; color: #46557A">From the <a href="https://www.mysafespaces.org/schools/directory/">My Safe Spaces schools directory</a>{{takenText}}. A school marked Listed for information has not been assessed by My Safe Spaces. <a href="check.html">Check your school</a> with our six questions.</p>
+</div></section>
+</main>
+<footer style="background: #1A2A4F; color: #C9D0E0; font-size: 15px"><div style="width: 100%; max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 20px; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: space-between"><label style="flex: 1 1 100%; display: flex; gap: 12px; align-items: center; color: #FFFFFF; font-weight: 700; font-size: 16px">Edition<select onChange="{{setEdition}}" value="{{edition}}" style="font: inherit; font-weight: 400; min-height: 46px; flex: 0 1 230px; min-width: 0; padding: 0 12px; border: 0; border-radius: 6px; background: #FFFFFF; color: #1A2A4F"><option value="me">Middle East</option><option value="in">India</option><option value="ap">Asia Pacific</option><option value="na">US and Canada</option><option value="all">International</option></select></label><span>Run by [LEGAL ENTITY]</span><span style="display: flex; gap: 20px"><a href="about.html" style="color: #FFFFFF; min-height: 44px; display: inline-flex; align-items: center">About us</a><a href="donate.html" style="color: #FFFFFF; min-height: 44px; display: inline-flex; align-items: center">Donate</a></span></div></footer>
+<nav class="on-phone" aria-label="Quick links" style="position: sticky; bottom: 0; display: flex; background: #FFFFFF; border-top: 2px solid #1A2A4F"><a href="index.html" style="flex: 1 1 0; min-width: 0; min-height: 60px; color: #1A2A4F; background: #FFFFFF; text-decoration: none; font-size: 13px; line-height: 1; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 12 5l8 7v8h-5v-5H9v5H4Z" fill="none" stroke="#1A2A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Home</a><a href="topics.html" style="flex: 1 1 0; min-width: 0; min-height: 60px; color: #1A2A4F; background: #FFFFFF; text-decoration: none; font-size: 13px; line-height: 1; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-4 4v-4H4Z" fill="none" stroke="#1A2A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Topics</a><a href="check.html" style="flex: 1 1 0; min-width: 0; min-height: 60px; color: #1A2A4F; background: #FFFFFF; text-decoration: none; font-size: 13px; line-height: 1; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4ZM8 12l3 3 5-6" fill="none" stroke="#1A2A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Check</a><a href="guides.html" style="flex: 1 1 0; min-width: 0; min-height: 60px; color: #1A2A4F; background: #FFFFFF; text-decoration: none; font-size: 13px; line-height: 1; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1ZM12 6v14" fill="none" stroke="#1A2A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Guides</a><a href="join.html" style="flex: 1 1 0; min-width: 0; min-height: 60px; color: #1A2A4F; background: #FFFFFF; text-decoration: none; font-size: 13px; line-height: 1; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="#1A2A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Join</a></nav>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+const u = new URLSearchParams(window.location.search);
+this.state = { menu: false, edition: '', q: u.get('q') || '', country: u.get('c') || '', swiss: u.get('swiss') === '1', limit: 10, data: null, failed: false };
+}
+tz() { try { return (Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) { return ''; } }
+detect() {
+const tz = this.tz();
+const has = (list) => list.split(' ').includes(tz.split('/').pop());
+if (has('Dubai Riyadh Qatar Kuwait Bahrain Muscat Aden Baghdad Amman Beirut Damascus Jerusalem Gaza Hebron Cairo Tehran')) return 'me';
+if (has('Kolkata Calcutta')) return 'in';
+if (has('Singapore Kuala_Lumpur Kuching Hong_Kong Seoul Jakarta Pontianak Makassar Jayapura Bangkok Ho_Chi_Minh Saigon Manila Phnom_Penh Vientiane Yangon Rangoon Brunei Dili Macau Taipei')) return 'ap';
+if (/^America\/(Indiana|Kentucky|North_Dakota)\//.test(tz) || has('New_York Detroit Chicago Denver Boise Phoenix Los_Angeles Anchorage Juneau Honolulu Toronto Vancouver Edmonton Winnipeg Halifax Regina St_Johns Moncton Montreal Calgary Whitehorse Yellowknife Iqaluit')) return 'na';
+return 'all';
+}
+stored() { try { return window.localStorage.getItem('pfs-edition') || ''; } catch (e) { return ''; } }
+edition() {
+const set = this.props.edition;
+return this.state.edition || (set && set !== 'auto' ? set : '') || this.stored() || this.detect();
+}
+pickEdition(v) { try { window.localStorage.setItem('pfs-edition', v); } catch (e) {} this.setState({ edition: v }); }
+
+componentDidMount() { this.load(); }
+load() {
+this.setState({ failed: false });
+fetch('data/schools/index.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+.then((d) => this.setState({ data: d, rows: d.rows.map((r) => ({ r, hay: this.norm(r[1] + ' ' + r[2]), name: this.norm(r[1]) })) }))
+.catch(() => this.setState({ failed: true }));
+}
+norm(s) { return ' ' + String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
+keep(patch) {
+this.setState(Object.assign({ limit: 10 }, patch));
+const s = Object.assign({}, this.state, patch);
+const u = new URLSearchParams();
+if (s.q.trim()) u.set('q', s.q.trim());
+if (s.country) u.set('c', s.country);
+if (s.swiss) u.set('swiss', '1');
+const qs = u.toString();
+try { window.history.replaceState(null, '', qs ? '?' + qs : window.location.pathname); } catch (e) {}
+}
+results() {
+const words = this.norm(this.state.q).trim().split(' ').filter(Boolean);
+const rows = this.state.rows || [];
+if (!words.length && !this.state.swiss) return null;
+const out = [];
+for (const x of rows) {
+if (this.state.swiss && !x.r[3]) continue;
+if (this.state.country && x.r[4] !== this.state.country) continue;
+let ok = true;
+for (const w of words) if (x.hay.indexOf(w) < 0) { ok = false; break; }
+if (!ok) continue;
+// Names that start with the search first, then names with every word as a whole word, then the rest.
+const phrase = ' ' + words.join(' ');
+const rank = !words.length ? 0 : x.name.indexOf(phrase) === 0 ? 0 : words.every((w) => x.name.indexOf(' ' + w + ' ') >= 0) ? 1 : words.every((w) => x.name.indexOf(w) >= 0) ? 2 : 3;
+out.push({ x, rank });
+}
+out.sort((a, b) => a.rank - b.rank);
+return out.map((o) => o.x.r);
+}
+renderVals() {
+const STATUS = {
+c: { label: 'SWISS Certified', note: 'This school holds SWISS Certification from My Safe Spaces.' },
+a: { label: 'SWISS Affiliated', note: 'This school is affiliated with the SWISS programme. It is not SWISS Certified.' },
+'': { label: 'Listed for information', note: 'Listed for information only. My Safe Spaces has not assessed this school and does not endorse or recommend it.' }
+};
+const CHIP = { c: 'background: #FFCB52; color: #1A2A4F', a: 'background: #1A2A4F; color: #FFFFFF', '': 'background: #EEF0F5; color: #1A2A4F' };
+const ed = this.edition();
+const d = this.state.data;
+const all = d ? this.results() : null;
+const found = all ? all.length : 0;
+const shown = all ? all.slice(0, this.state.limit) : [];
+const left = found - shown.length;
+const names = { IN: 'India', AE: 'United Arab Emirates', QA: 'Qatar', SA: 'Saudi Arabia', KW: 'Kuwait', NP: 'Nepal', SG: 'Singapore' };
+let region = null;
+try { region = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) {}
+const nameOf = (c) => names[c] || (region && region.of(c)) || c;
+const counts = {};
+if (d) d.rows.forEach((r) => { if (r[4]) counts[r[4]] = (counts[r[4]] || 0) + 1; });
+const countries = Object.keys(counts).map((code) => ({ code, name: nameOf(code) })).sort((a, b) => a.name.localeCompare(b.name));
+const words = this.state.q.trim();
+const summary = this.state.failed ? 'The directory did not load. Check your connection and try again.'
+: !d ? 'Loading the directory...'
+: all === null ? 'Type a school name or a town.'
+: found === 0 ? 'No schools found. Try fewer words, or another spelling.'
+: (found === 1 ? '1 school' : found.toLocaleString('en') + ' schools') + (words ? ' match "' + words + '"' : '') + '.';
+return {
+edition: ed,
+editionName: {"me": "Middle East", "in": "India", "ap": "Asia Pacific", "na": "US and Canada", "all": "International"}[ed],
+setEdition: (e) => this.pickEdition(e.target.value),
+menuOpen: this.state.menu,
+menuExpanded: this.state.menu ? 'true' : 'false',
+menuLabel: this.state.menu ? 'Close' : 'Menu',
+toggleMenu: () => this.setState({ menu: !this.state.menu }),
+q: this.state.q,
+typed: (e) => this.keep({ q: e.target.value }),
+submit: (e) => { e.preventDefault(); const f = e.target.querySelector('input'); if (f) { this.keep({ q: f.value }); f.blur(); } },
+country: this.state.country,
+countries,
+pickCountry: (e) => this.keep({ country: e.target.value }),
+swissOnly: this.state.swiss,
+syncSwiss: (el) => { el.checked = this.state.swiss; },
+toggleSwiss: (e) => this.keep({ swiss: e.target.checked }),
+seeSwiss: () => this.keep({ swiss: true }),
+idle: !!d && all === null,
+failed: this.state.failed,
+retry: () => this.load(),
+countText: d ? d.count.toLocaleString('en') : 'thousands of',
+takenText: d ? ', as it stood on ' + new Date(d.taken + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '',
+summary,
+hasResults: shown.length > 0,
+shown: shown.map((r) => ({ href: 'school.html?id=' + encodeURIComponent(r[0]), name: r[1], place: [r[2], r[4] && r[4] !== 'IN' ? nameOf(r[4]) : ''].filter(Boolean).join(', '), label: STATUS[r[3]].label, chip: CHIP[r[3]] })),
+remember: () => { try { window.sessionStorage.setItem('pfs-school-search', window.location.search); } catch (e) {} },
+more: left > 0,
+moreLabel: 'Show ' + Math.min(10, left) + ' more (' + left.toLocaleString('en') + ' left)',
+showMore: () => this.setState({ limit: this.state.limit + 10 })
+};
+}
+}
+</script>
+<script src="js/dc.js"></script>
+</body>
+</html>
