@@ -1,0 +1,64 @@
+# Refreshes the school directory snapshot (data/schools/) from the public
+# My Safe Spaces API once a week, and commits it to main when anything changed.
+# Run it by hand from the Actions tab with "Run workflow".
+# The steps are the ones in tools/README.md ("The school directory").
+name: Refresh school directory
+
+on:
+  schedule:
+    - cron: '17 3 * * 1' # Mondays, 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-schools
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Stops the job, and leaves the committed snapshot alone, if the API
+      # cannot be read or comes back empty.
+      - name: Take a new snapshot
+        run: node tools/fetch-schools.js .
+
+      # fetch-schools.js leaves the files alone when the directory is unchanged.
+      - name: Stop if nothing changed
+        id: diff
+        run: |
+          if [ -z "$(git status --porcelain -- data/schools)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "The directory is unchanged."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # schools.html shows the school count and the snapshot date, so its
+      # prerendered first view is redrawn from the new snapshot.
+      - name: Prerender the search page
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 2
+          node tools/prerender.js . schools.html
+
+      - name: Commit
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/schools schools.html
+          git commit -m "Refresh the school directory snapshot"
+          git push

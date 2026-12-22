@@ -183,14 +183,28 @@ async function get(url, ms) {
   }
 
   const dir = path.join(OUT, 'data', 'schools');
+  const rows = schools.map((s) => [s.school_id, s.name, placeOf(s), s._status, s.country || '', text(s.board) || '']);
+  const shards = {};
+  for (const s of schools) (shards[shardOf(s.school_id)] = shards[shardOf(s.school_id)] || {})[s.school_id] = detail(s, full.get(s.school_id));
+  const swiss = schools.filter((s) => s._status).length;
+
+  // When the directory has not changed, the files are left as they are, date
+  // included: the date the pages show is the day the snapshot last changed.
+  const read = (f) => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch (e) { return null; } };
+  const old = read('index.json');
+  const oldShards = old ? fs.readdirSync(path.join(dir, 'd')).filter((f) => /^\d\d\.json$/.test(f)) : [];
+  const unchanged = old && JSON.stringify(old.rows) === JSON.stringify(rows) &&
+    oldShards.length === Object.keys(shards).length &&
+    Object.entries(shards).every(([k, v]) => { const o = read('d/' + k + '.json'); return o && JSON.stringify(o.schools) === JSON.stringify(v); });
+  if (unchanged) {
+    console.log(`fetch-schools: ${rows.length} schools (${swiss} SWISS), unchanged since ${old.taken}`);
+    return;
+  }
+
   fs.rmSync(path.join(dir, 'd'), { recursive: true, force: true });
   fs.mkdirSync(path.join(dir, 'd'), { recursive: true });
   const taken = new Date().toISOString().slice(0, 10);
-  const rows = schools.map((s) => [s.school_id, s.name, placeOf(s), s._status, s.country || '', text(s.board) || '']);
   fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify({ taken, count: rows.length, rows }));
-  const shards = {};
-  for (const s of schools) (shards[shardOf(s.school_id)] = shards[shardOf(s.school_id)] || {})[s.school_id] = detail(s, full.get(s.school_id));
   for (const [k, v] of Object.entries(shards)) fs.writeFileSync(path.join(dir, 'd', k + '.json'), JSON.stringify({ taken, schools: v }));
-  const swiss = schools.filter((s) => s._status).length;
   console.log(`fetch-schools: ${rows.length} schools (${swiss} SWISS), snapshot of ${taken}`);
 })();
