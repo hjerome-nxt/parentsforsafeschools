@@ -5,10 +5,13 @@ The pages are generated from the "Parents for Safe Schools website" Design canva
 
 1. Download the artboards into a folder, and the images and videos into `assets/`
    (each named by its canvas asset id).
-2. `node tools/build-from-canvas.js <artboards-folder> .` writes the 15 pages.
+2. `node tools/build-from-canvas.js <artboards-folder> .` writes the pages (the canvas's Donate page is left out).
 3. `node tools/add-directory-links.js .` adds the links to the school directory
    that the canvas does not have yet ("School directory" in every Menu, "I want
    to find a school" on the home page). Running it twice changes nothing.
+   Then `node tools/site-edits.js .` removes the Donate links and puts "Run by
+   My Safe Spaces and SWISS" (linked to mysafespaces.org and
+   swisscertification.in) in the footer and on the About page.
 4. Serve the folder (`python3 -m http.server 8765`) and run
    `node tools/prerender.js .` (needs Playwright) so each page ships with its
    first view already in the HTML.
